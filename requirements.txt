@@ -1,0 +1,4 @@
+PHP >= 5.3.7
+MySQL >= 5.5
+Wampp,Xampp,Lampp
+CodeIgniter >= 2.2.6

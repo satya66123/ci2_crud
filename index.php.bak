@@ -1,0 +1,36 @@
+<?php
+$system_path = 'system';
+$application_folder = 'application';
+$view_folder = '';
+
+// Resolve the system path
+$system_path = str_replace("\\", "/", $system_path);
+if (realpath($system_path) !== FALSE) {
+    $system_path = realpath($system_path).'/';
+}
+
+// ✅ Define only once
+define('BASEPATH', str_replace("\\", "/", $system_path.'/'));
+
+// -----------------------------------------
+// PHP 8.2 compatibility patch (add this *after* BASEPATH is defined)
+// -----------------------------------------
+if (version_compare(PHP_VERSION, '8.2.0', '>=')) {
+    // inject AllowDynamicProperties attributes if missing
+    foreach ([
+        BASEPATH.'core/Controller.php',
+        BASEPATH.'database/DB_driver.php',
+        BASEPATH.'database/drivers/mysqli/mysqli_driver.php'
+    ] as $path) {
+        if (file_exists($path)) {
+            $code = file_get_contents($path);
+            if (!str_contains($code, '#[\\AllowDynamicProperties]')) {
+                $code = preg_replace('/(class\s+CI_)/', "#[\\AllowDynamicProperties]\n\\1", $code, 1);
+                file_put_contents($path, $code);
+            }
+        }
+    }
+}
+
+// Boot the framework
+require_once BASEPATH.'core/CodeIgniter.php';

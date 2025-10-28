@@ -1,0 +1,140 @@
+# 🧩 CodeIgniter 2 CRUD Application
+
+A simple **CRUD (Create, Read, Update, Delete)** web app built with **CodeIgniter 2.2.6** using the MVC pattern.  
+This version includes **unique email validation** both at the database level and through CodeIgniter’s form validation library.
+
+---
+
+## 🚀 Features
+
+- ✅ Create, Read, Update, Delete (CRUD) functionality for users  
+- ✅ Unique email validation (no duplicate emails allowed)  
+- ✅ Server-side form validation  
+- ✅ MVC architecture (Model-View-Controller)  
+- ✅ Lightweight and fast, using CodeIgniter 2  
+
+---
+
+## 🛠 Requirements
+
+See `require.txt` for environment versions.  
+
+Minimum suggested stack:
+PHP >= 5.3.7
+MySQL >= 5.5
+Apache or Nginx server
+CodeIgniter 2.2.6
+
+yaml
+
+
+---
+
+## ⚙️ Setup Instructions
+
+### 1. Clone or Download the Project
+
+```bash
+git clone https://github.com/yourusername/ci2-crud-app.git
+Or just copy the folder to your local web server (e.g., htdocs/ci2-crud-app).
+
+2. Database Setup
+Create a MySQL database (example: ci2_crud_db).
+
+Then run this SQL command to create the users table:
+
+sql
+
+CREATE TABLE users (
+  id INT(11) AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(100) NOT NULL UNIQUE,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+💡 Note: The UNIQUE constraint ensures no two users can share the same email.
+
+3. Configure Database Connection
+Edit application/config/database.php:
+
+php
+
+$db['default'] = array(
+  'hostname' => 'localhost',
+  'username' => 'root',
+  'password' => '',
+  'database' => 'ci2_crud_db',
+  'dbdriver' => 'mysqli',
+  'pconnect' => TRUE,
+  'db_debug' => TRUE,
+);
+4. Autoload Libraries and Helpers
+In application/config/autoload.php, make sure the following are loaded:
+
+php
+
+$autoload['libraries'] = array('database', 'session', 'form_validation');
+$autoload['helper'] = array('url', 'form');
+5. Set the Default Route
+In application/config/routes.php:
+
+php
+
+$route['default_controller'] = "users";
+$route['404_override'] = '';
+6. Run the Application
+Start your local server (XAMPP, WAMP, etc.), then open in your browser:
+
+arduino
+
+http://localhost/ci2-crud-app/
+You should see a list of users and links to add, edit, or delete them.
+
+🧠 Unique Email Validation Logic
+This app prevents duplicate emails using two mechanisms:
+
+Database Constraint:
+
+sql
+
+ALTER TABLE users ADD UNIQUE (email);
+Controller Validation:
+
+php
+
+$this->form_validation->set_rules('email', 'Email', 'required|valid_email|is_unique[users.email]');
+When editing an existing user, the callback_check_unique_email method allows the same user to keep their own email while still blocking duplicates from others.
+
+🗂 Folder Structure
+pgsql
+
+application/
+├── config/
+│   ├── autoload.php
+│   ├── database.php
+│   └── routes.php
+├── controllers/
+│   └── Users.php
+├── models/
+│   └── User_model.php
+├── views/
+│   └── users/
+│       ├── index.php
+│       ├── create.php
+│       └── edit.php
+system/
+index.php
+require.txt
+README.md
+🧑‍💻 Author
+Developed for educational and legacy maintenance purposes.
+Use this as a learning tool or reference for upgrading old CodeIgniter 2 applications.
+
+⚠️ Notes
+CodeIgniter 2 is deprecated and no longer maintained.
+For production use, upgrade to CodeIgniter 3 or 4.
+
+This example is intentionally simple — no authentication or pagination added.
+
+📜 License
+MIT License – free to use, modify, and distribute.
+
